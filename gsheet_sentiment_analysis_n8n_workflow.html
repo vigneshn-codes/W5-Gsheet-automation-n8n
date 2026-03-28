@@ -1,0 +1,166 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:32px 24px 40px;background:transparent;font-family:'Space Grotesk',sans-serif}
+.title-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.badge{font-size:11px;font-weight:600;letter-spacing:.06em;padding:3px 10px;border-radius:20px;background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);text-transform:uppercase}
+h2{font-size:20px;font-weight:700;color:var(--color-text-primary);letter-spacing:-.02em}
+.sub{font-size:13px;color:var(--color-text-secondary);margin-top:4px;margin-bottom:26px}
+
+/* sentiment preview strip */
+.sentiment-strip{display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap}
+.s-card{flex:1;min-width:90px;border-radius:10px;padding:10px 12px;text-align:center;border:1px solid transparent}
+.s-pos{background:#eaf6ee;border-color:#3aab62;color:#185a30}
+.s-neu{background:#f4f3e8;border-color:#bfba60;color:#5a5510}
+.s-neg{background:#fdeeed;border-color:#e05050;color:#7a1a1a}
+@media(prefers-color-scheme:dark){
+  .s-pos{background:#0e2e1a;border-color:#3aab62;color:#82e0a8}
+  .s-neu{background:#26250e;border-color:#bfba60;color:#e8e480}
+  .s-neg{background:#2e0e0e;border-color:#e05050;color:#f5a0a0}
+}
+.s-emoji{font-size:18px;display:block;margin-bottom:4px}
+.s-label{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.s-eg{font-size:10px;opacity:.65;margin-top:3px;line-height:1.4}
+
+/* flow */
+.flow{display:flex;align-items:flex-start;justify-content:center;gap:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+.node-wrap{display:flex;flex-direction:column;align-items:center;gap:11px}
+.node{width:132px;border-radius:14px;padding:16px 12px 14px;text-align:center;border:1.5px solid transparent;cursor:pointer;transition:transform .18s;position:relative;overflow:hidden}
+.node:hover{transform:translateY(-3px)}
+.node-icon{font-size:26px;margin-bottom:8px;display:block}
+.node-name{font-size:11.5px;font-weight:700;letter-spacing:.01em;margin-bottom:3px;line-height:1.3}
+.node-desc{font-size:10px;opacity:.7;line-height:1.45}
+.node-label{font-size:10px;font-weight:700;color:var(--color-text-secondary);text-align:center;letter-spacing:.05em;text-transform:uppercase}
+
+.n1{background:#eef5ff;border-color:#7aabf5 !important;color:#1a3f80}
+.n2{background:#eaf6f0;border-color:#34a96a !important;color:#0e4a28}
+.n3{background:#fdf3e8;border-color:#e9922f !important;color:#7a3e00}
+.n4{background:#eaf6f0;border-color:#34a96a !important;color:#0e4a28}
+@media(prefers-color-scheme:dark){
+  .n1{background:#0a1e40;border-color:#7aabf5 !important;color:#a3c5fa}
+  .n2{background:#062414;border-color:#34a96a !important;color:#82e0a8}
+  .n3{background:#2e1a04;border-color:#e9922f !important;color:#f5c88a}
+  .n4{background:#062414;border-color:#34a96a !important;color:#82e0a8}
+}
+
+.anim-ring{position:absolute;inset:-1px;border-radius:14px;border:2px solid transparent;pointer-events:none}
+.n1 .anim-ring{animation:ra 4s ease-in-out infinite 0s}
+.n2 .anim-ring{animation:rb 4s ease-in-out infinite 1s}
+.n3 .anim-ring{animation:rc 4s ease-in-out infinite 2s}
+.n4 .anim-ring{animation:rd 4s ease-in-out infinite 3s}
+@keyframes ra{0%,100%{border-color:transparent}35%,65%{border-color:#7aabf5;box-shadow:0 0 10px #7aabf530}}
+@keyframes rb{0%,100%{border-color:transparent}35%,65%{border-color:#34a96a;box-shadow:0 0 10px #34a96a30}}
+@keyframes rc{0%,100%{border-color:transparent}35%,65%{border-color:#e9922f;box-shadow:0 0 10px #e9922f30}}
+@keyframes rd{0%,100%{border-color:transparent}35%,65%{border-color:#34a96a;box-shadow:0 0 10px #34a96a30}}
+
+.arrow-col{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;flex-shrink:0;padding-top:18px}
+.arrow-track{position:relative;width:34px;height:3px;border-radius:2px;background:var(--color-border-tertiary);overflow:hidden}
+.arrow-dot{position:absolute;top:50%;transform:translateY(-50%);width:9px;height:9px;border-radius:50%;left:-10px;animation:mv 1.8s linear infinite}
+.d1 .arrow-dot{background:#7aabf5;animation-delay:0s}
+.d2 .arrow-dot{background:#e9922f;animation-delay:.6s}
+.d3 .arrow-dot{background:#34a96a;animation-delay:1.2s}
+@keyframes mv{0%{left:-10px;opacity:0}8%{opacity:1}90%{opacity:1}100%{left:36px;opacity:0}}
+.arrow-tag{font-size:9px;font-weight:700;text-align:center;padding:2px 7px;border-radius:10px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.t1{background:#ddeafe;color:#1a3f80}
+.t2{background:#fde8d0;color:#7a3e00}
+.t3{background:#d5f4e6;color:#0e4a28}
+@media(prefers-color-scheme:dark){.t1{background:#0a1e40;color:#a3c5fa}.t2{background:#2e1a04;color:#f5c88a}.t3{background:#062414;color:#82e0a8}}
+
+.footer{margin-top:26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:600;padding:4px 11px;border-radius:20px;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);background:var(--color-background-secondary)}
+.built-tag{font-size:11px;color:var(--color-text-tertiary);font-weight:500}
+</style>
+
+<div class="wrap">
+  <div class="title-row">
+    <span class="badge">n8n workflow</span>
+  </div>
+  <h2>Hotel Review Sentiment Analyzer</h2>
+  <p class="sub">Reads reviews from Google Sheets → classifies with AI → writes results back instantly.</p>
+
+  <div class="sentiment-strip">
+    <div class="s-card s-pos">
+      <span class="s-emoji">😊</span>
+      <div class="s-label">Positive</div>
+      <div class="s-eg">"Loved the pool &amp; staff!"</div>
+    </div>
+    <div class="s-card s-neu">
+      <span class="s-emoji">😐</span>
+      <div class="s-label">Neutral</div>
+      <div class="s-eg">"Room was okay, nothing special."</div>
+    </div>
+    <div class="s-card s-neg">
+      <span class="s-emoji">😠</span>
+      <div class="s-label">Negative</div>
+      <div class="s-eg">"Noisy, dirty, won't return."</div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="node-wrap">
+      <div class="node n1">
+        <div class="anim-ring"></div>
+        <span class="node-icon">▶️</span>
+        <div class="node-name">Manual Trigger</div>
+        <div class="node-desc">Click to run on demand</div>
+      </div>
+      <span class="node-label">Trigger</span>
+    </div>
+
+    <div class="arrow-col">
+      <div class="arrow-track d1"><div class="arrow-dot"></div></div>
+      <span class="arrow-tag t1">start</span>
+    </div>
+
+    <div class="node-wrap">
+      <div class="node n2">
+        <div class="anim-ring"></div>
+        <span class="node-icon">📊</span>
+        <div class="node-name">Fetch Sheet Rows</div>
+        <div class="node-desc">Reads reviews from GSheet</div>
+      </div>
+      <span class="node-label">Read</span>
+    </div>
+
+    <div class="arrow-col">
+      <div class="arrow-track d2"><div class="arrow-dot"></div></div>
+      <span class="arrow-tag t2">reviews</span>
+    </div>
+
+    <div class="node-wrap">
+      <div class="node n3">
+        <div class="anim-ring"></div>
+        <span class="node-icon">🧠</span>
+        <div class="node-name">GPT-4o Mini</div>
+        <div class="node-desc">Classifies each sentiment</div>
+      </div>
+      <span class="node-label">AI Model</span>
+    </div>
+
+    <div class="arrow-col">
+      <div class="arrow-track d3"><div class="arrow-dot"></div></div>
+      <span class="arrow-tag t3">result</span>
+    </div>
+
+    <div class="node-wrap">
+      <div class="node n4">
+        <div class="anim-ring"></div>
+        <span class="node-icon">✅</span>
+        <div class="node-name">Update Sheet</div>
+        <div class="node-desc">Writes result back to row</div>
+      </div>
+      <span class="node-label">Write</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="pill-row">
+      <span class="pill">⚡ n8n</span>
+      <span class="pill">🤖 OpenAI</span>
+      <span class="pill">📗 Google Sheets</span>
+    </div>
+    <span class="built-tag">On-demand · Scalable · Zero Formulas</span>
+  </div>
+</div>

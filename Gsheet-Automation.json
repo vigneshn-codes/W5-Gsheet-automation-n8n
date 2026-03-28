@@ -1,0 +1,200 @@
+{
+  "name": "Gsheet-Automation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -48
+      ],
+      "id": "b1bf4df6-8042-4a1b-bdde-a159df9d8701",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "=1ePE0ue4pSB48B-3k3Pm3nYZ5bpJaljWLtX1Ieuwr6y0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 17858763,
+          "mode": "list",
+          "cachedResultName": "2026-03-26_16",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ePE0ue4pSB48B-3k3Pm3nYZ5bpJaljWLtX1Ieuwr6y0/edit#gid=17858763"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Result": "={{ $json.output[0].content[0].text }}",
+            "Review": "={{ $('Fetch sheet row').item.json.Review }}"
+          },
+          "matchingColumns": [
+            "Review"
+          ],
+          "schema": [
+            {
+              "id": "Review",
+              "displayName": "Review",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Result",
+              "displayName": "Result",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        320,
+        -48
+      ],
+      "id": "625f1d00-c4b2-4193-90f0-631d4c8b1b27",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GcGTPCBC4kn4Icav",
+          "name": "Vignesh Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ePE0ue4pSB48B-3k3Pm3nYZ5bpJaljWLtX1Ieuwr6y0",
+          "mode": "list",
+          "cachedResultName": "n8n-demo-sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ePE0ue4pSB48B-3k3Pm3nYZ5bpJaljWLtX1Ieuwr6y0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 17858763,
+          "mode": "list",
+          "cachedResultName": "2026-03-26_16",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ePE0ue4pSB48B-3k3Pm3nYZ5bpJaljWLtX1Ieuwr6y0/edit#gid=17858763"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -256,
+        -48
+      ],
+      "id": "e63df5f8-ae3d-4253-95d6-940372053fbc",
+      "name": "Fetch sheet row",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GcGTPCBC4kn4Icav",
+          "name": "Vignesh Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Please check the reviews given by customer  {{ $json.Review }}"
+            },
+            {
+              "role": "system",
+              "content": "you are Hotel review sentiment analysis AI Assistant.  please read the review carefully that has submitted by the customer and provide the output as below:\n\nOUtput format:\nPositive\nNeutral\nNegative\n\n#Output format should be as mentioned. "
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        -32,
+        -48
+      ],
+      "id": "c8985429-3d2c-44f6-a1c2-8b98b5e39f35",
+      "name": "Openai Message model",
+      "credentials": {
+        "openAiApi": {
+          "id": "6lBzo07NcIfhlhQS",
+          "name": "Vignesh OpenAi account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Fetch sheet row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch sheet row": {
+      "main": [
+        [
+          {
+            "node": "Openai Message model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Openai Message model": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b3fa1cbb-2e43-4899-a542-df82b516f6eb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3da9e7b7c00bc107b834f1ca17f26178c277b594475d1e4a72654387ff1a5986"
+  },
+  "id": "EzKrCDAryPJh6p6P",
+  "tags": []
+}
